@@ -1,0 +1,359 @@
+import React, { useState } from 'react';
+import { Database, GitBranch, GitCommit, Server, FileText, Users, Code, Layers, ChevronDown, ChevronRight } from 'lucide-react';
+
+const MiniGitSchema = () => {
+  const [activeSection, setActiveSection] = useState('architecture');
+
+  const Section = ({ id, title, icon: Icon, children }) => {
+    const isActive = activeSection === id;
+    return (
+      <div className="mb-4 border border-gray-200 rounded-lg overflow-hidden bg-white shadow-sm">
+        <button
+          onClick={() => setActiveSection(isActive ? null : id)}
+          className="w-full px-6 py-4 flex items-center justify-between bg-gradient-to-r from-purple-50 to-blue-50 hover:from-purple-100 hover:to-blue-100 transition-colors"
+        >
+          <div className="flex items-center gap-3">
+            <Icon className="w-5 h-5 text-purple-600" />
+            <h2 className="text-xl font-bold text-gray-800">{title}</h2>
+          </div>
+          {isActive ? <ChevronDown className="w-5 h-5" /> : <ChevronRight className="w-5 h-5" />}
+        </button>
+        {isActive && (
+          <div className="p-6 border-t border-gray-200">
+            {children}
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 p-8">
+      <div className="max-w-6xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-12">
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <GitBranch className="w-12 h-12 text-purple-600" />
+            <h1 className="text-5xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+              Mini Git
+            </h1>
+          </div>
+          <p className="text-xl text-gray-600">Esquema del Sistema de Control de Versiones</p>
+        </div>
+
+        {/* Arquitectura General */}
+        <Section id="architecture" title="Arquitectura General" icon={Layers}>
+          <div className="grid md:grid-cols-3 gap-4">
+            <div className="bg-gradient-to-br from-purple-100 to-purple-50 p-6 rounded-lg border-2 border-purple-300">
+              <Server className="w-8 h-8 text-purple-600 mb-3" />
+              <h3 className="font-bold text-lg mb-2">Backend (Flask)</h3>
+              <ul className="text-sm text-gray-700 space-y-1">
+                <li>• app.py - Servidor principal</li>
+                <li>• API REST endpoints</li>
+                <li>• Lógica de negocio</li>
+                <li>• Gestión de archivos</li>
+              </ul>
+            </div>
+            
+            <div className="bg-gradient-to-br from-blue-100 to-blue-50 p-6 rounded-lg border-2 border-blue-300">
+              <Code className="w-8 h-8 text-blue-600 mb-3" />
+              <h3 className="font-bold text-lg mb-2">Frontend</h3>
+              <ul className="text-sm text-gray-700 space-y-1">
+                <li>• HTML5 + Bootstrap 5</li>
+                <li>• JavaScript vanilla</li>
+                <li>• CSS personalizado</li>
+                <li>• Interfaz responsiva</li>
+              </ul>
+            </div>
+            
+            <div className="bg-gradient-to-br from-pink-100 to-pink-50 p-6 rounded-lg border-2 border-pink-300">
+              <Database className="w-8 h-8 text-pink-600 mb-3" />
+              <h3 className="font-bold text-lg mb-2">Almacenamiento</h3>
+              <ul className="text-sm text-gray-700 space-y-1">
+                <li>• Memoria (diccionarios)</li>
+                <li>• Sistema de archivos</li>
+                <li>• Hashing SHA-1</li>
+                <li>• Estructuras enlazadas</li>
+              </ul>
+            </div>
+          </div>
+        </Section>
+
+        {/* Clases Principales */}
+        <Section id="classes" title="Clases Principales" icon={FileText}>
+          <div className="space-y-6">
+            {/* Commit */}
+            <div className="bg-white p-5 rounded-lg border-l-4 border-green-500 shadow-sm">
+              <h3 className="font-bold text-lg mb-3 text-green-700">Clase Commit</h3>
+              <div className="grid md:grid-cols-2 gap-4 text-sm">
+                <div>
+                  <h4 className="font-semibold mb-2">Atributos:</h4>
+                  <ul className="space-y-1 text-gray-700">
+                    <li>• <code className="bg-gray-100 px-1 rounded">mensaje</code> - Descripción del commit</li>
+                    <li>• <code className="bg-gray-100 px-1 rounded">autor</code> - Quien creó el commit</li>
+                    <li>• <code className="bg-gray-100 px-1 rounded">fecha</code> - Timestamp de creación</li>
+                    <li>• <code className="bg-gray-100 px-1 rounded">padre</code> - Referencia al commit anterior</li>
+                    <li>• <code className="bg-gray-100 px-1 rounded">archivos</code> - Lista de archivos modificados</li>
+                    <li>• <code className="bg-gray-100 px-1 rounded">hash</code> - Identificador único (10 chars)</li>
+                    <li>• <code className="bg-gray-100 px-1 rounded">hijos</code> - Lista de commits descendientes</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="font-semibold mb-2">Funcionalidad:</h4>
+                  <p className="text-gray-700">
+                    Representa un punto en el historial del proyecto. Cada commit guarda 
+                    el estado de los cambios y se enlaza con su commit padre, formando 
+                    una cadena de historial.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Rama */}
+            <div className="bg-white p-5 rounded-lg border-l-4 border-blue-500 shadow-sm">
+              <h3 className="font-bold text-lg mb-3 text-blue-700">Clase Rama</h3>
+              <div className="grid md:grid-cols-2 gap-4 text-sm">
+                <div>
+                  <h4 className="font-semibold mb-2">Atributos:</h4>
+                  <ul className="space-y-1 text-gray-700">
+                    <li>• <code className="bg-gray-100 px-1 rounded">nombre</code> - Identificador de la rama</li>
+                    <li>• <code className="bg-gray-100 px-1 rounded">head</code> - Apuntador al último commit</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="font-semibold mb-2">Funcionalidad:</h4>
+                  <p className="text-gray-700">
+                    Mantiene una línea de desarrollo independiente. El atributo 'head' 
+                    siempre apunta al commit más reciente de la rama.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Repositorio */}
+            <div className="bg-white p-5 rounded-lg border-l-4 border-purple-500 shadow-sm">
+              <h3 className="font-bold text-lg mb-3 text-purple-700">Clase Repositorio</h3>
+              <div className="grid md:grid-cols-2 gap-4 text-sm">
+                <div>
+                  <h4 className="font-semibold mb-2">Atributos:</h4>
+                  <ul className="space-y-1 text-gray-700">
+                    <li>• <code className="bg-gray-100 px-1 rounded">nombre</code> - Nombre del repositorio</li>
+                    <li>• <code className="bg-gray-100 px-1 rounded">ramas</code> - Diccionario de ramas</li>
+                    <li>• <code className="bg-gray-100 px-1 rounded">rama_actual</code> - Rama activa</li>
+                    <li>• <code className="bg-gray-100 px-1 rounded">commits</code> - Diccionario de commits</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="font-semibold mb-2">Métodos principales:</h4>
+                  <ul className="space-y-1 text-gray-700">
+                    <li>• <code className="bg-gray-100 px-1 rounded">crear_commit()</code></li>
+                    <li>• <code className="bg-gray-100 px-1 rounded">crear_rama()</code></li>
+                    <li>• <code className="bg-gray-100 px-1 rounded">cambiar_rama()</code></li>
+                    <li>• <code className="bg-gray-100 px-1 rounded">merge()</code></li>
+                    <li>• <code className="bg-gray-100 px-1 rounded">comparar_commits()</code></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Section>
+
+        {/* Endpoints API */}
+        <Section id="endpoints" title="Endpoints API REST" icon={Server}>
+          <div className="space-y-3">
+            {[
+              { method: 'GET', path: '/', desc: 'Página principal' },
+              { method: 'POST', path: '/commit', desc: 'Crear nuevo commit' },
+              { method: 'POST', path: '/crear_rama', desc: 'Crear nueva rama' },
+              { method: 'POST', path: '/cambiar_rama', desc: 'Cambiar a otra rama' },
+              { method: 'GET', path: '/historial', desc: 'Obtener historial de commits' },
+              { method: 'POST', path: '/merge', desc: 'Fusionar dos ramas' },
+              { method: 'GET', path: '/obtener_ramas', desc: 'Listar todas las ramas' },
+              { method: 'POST', path: '/crear_repositorio', desc: 'Crear nuevo repositorio' },
+              { method: 'POST', path: '/cambiar_repositorio', desc: 'Cambiar de repositorio' },
+              { method: 'GET', path: '/obtener_repositorios', desc: 'Listar repositorios' },
+              { method: 'GET', path: '/info_rama', desc: 'Información detallada de rama' },
+              { method: 'POST', path: '/comparar_commits', desc: 'Comparar dos commits' },
+            ].map((endpoint, idx) => (
+              <div key={idx} className="flex items-center gap-4 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                <span className={`px-3 py-1 rounded font-mono text-sm font-bold ${
+                  endpoint.method === 'GET' ? 'bg-green-200 text-green-800' : 'bg-blue-200 text-blue-800'
+                }`}>
+                  {endpoint.method}
+                </span>
+                <code className="flex-1 font-mono text-sm">{endpoint.path}</code>
+                <span className="text-sm text-gray-600">{endpoint.desc}</span>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        {/* Flujo de Datos */}
+        <Section id="dataflow" title="Flujo de Datos" icon={GitCommit}>
+          <div className="space-y-6">
+            <div className="bg-gradient-to-r from-purple-50 to-blue-50 p-6 rounded-lg">
+              <h3 className="font-bold mb-4">1. Crear Commit</h3>
+              <div className="space-y-2 text-sm">
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 bg-purple-500 text-white rounded-full flex items-center justify-center text-xs">1</div>
+                  <p>Usuario llena formulario (mensaje, autor, archivos)</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 bg-purple-500 text-white rounded-full flex items-center justify-center text-xs">2</div>
+                  <p>JavaScript envía POST a /commit con FormData</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 bg-purple-500 text-white rounded-full flex items-center justify-center text-xs">3</div>
+                  <p>Backend guarda archivos en carpeta uploads/</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 bg-purple-500 text-white rounded-full flex items-center justify-center text-xs">4</div>
+                  <p>Crea objeto Commit con hash SHA-1</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 bg-purple-500 text-white rounded-full flex items-center justify-center text-xs">5</div>
+                  <p>Enlaza con commit padre y actualiza HEAD</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 bg-purple-500 text-white rounded-full flex items-center justify-center text-xs">6</div>
+                  <p>Retorna JSON con hash del nuevo commit</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 bg-purple-500 text-white rounded-full flex items-center justify-center text-xs">7</div>
+                  <p>Frontend actualiza historial y muestra notificación</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-gradient-to-r from-blue-50 to-green-50 p-6 rounded-lg">
+              <h3 className="font-bold mb-4">2. Merge de Ramas</h3>
+              <div className="space-y-2 text-sm">
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs">1</div>
+                  <p>Usuario selecciona rama origen y destino</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs">2</div>
+                  <p>Validación: ambas ramas deben existir y tener commits</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs">3</div>
+                  <p>Obtiene HEAD de ambas ramas</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs">4</div>
+                  <p>Crea commit especial de merge</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs">5</div>
+                  <p>Combina archivos de ambos commits</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs">6</div>
+                  <p>Actualiza HEAD de rama destino</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Section>
+
+        {/* Funcionalidades */}
+        <Section id="features" title="Funcionalidades Principales" icon={GitBranch}>
+          <div className="grid md:grid-cols-2 gap-4">
+            {[
+              { title: 'Gestión de Repositorios', items: ['Crear múltiples repositorios', 'Cambiar entre repositorios', 'Repositorio independientes'] },
+              { title: 'Sistema de Commits', items: ['Crear commits con mensaje y autor', 'Subir archivos adjuntos', 'Hash único por commit', 'Historial cronológico'] },
+              { title: 'Gestión de Ramas', items: ['Crear ramas independientes', 'Cambiar entre ramas', 'Ramas sin herencia de historial', 'Visualización de rama actual'] },
+              { title: 'Operaciones Avanzadas', items: ['Merge entre ramas', 'Comparar dos commits', 'Búsqueda por hash', 'Información detallada de commits'] },
+              { title: 'Interfaz de Usuario', items: ['Diseño moderno con gradientes', 'Notificaciones toast', 'Timeline de commits', 'Responsive design'] },
+              { title: 'Características Técnicas', items: ['API REST con Flask', 'Almacenamiento en memoria', 'Validaciones de datos', 'Manejo de errores'] },
+            ].map((feature, idx) => (
+              <div key={idx} className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+                <h4 className="font-bold text-purple-700 mb-3">{feature.title}</h4>
+                <ul className="space-y-1 text-sm text-gray-700">
+                  {feature.items.map((item, i) => (
+                    <li key={i}>✓ {item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        {/* Estructura de Archivos */}
+        <Section id="files" title="Estructura de Archivos" icon={FileText}>
+          <div className="bg-gray-900 text-green-400 p-6 rounded-lg font-mono text-sm overflow-x-auto">
+            <pre>{`mini_git/
+│
+├── app.py                      # Backend Flask principal
+├── requirements.txt            # Dependencias (Flask==2.3.3)
+│
+├── templates/
+│   └── index.html             # Template HTML principal
+│
+├── static/
+│   ├── css/
+│   │   └── style.css          # Estilos personalizados
+│   └── js/
+│       └── main.js            # Lógica del frontend
+│
+└── uploads/                   # Archivos subidos por usuarios
+    └── [archivos_de_commits]`}</pre>
+          </div>
+        </Section>
+
+        {/* Diagrama de Relaciones */}
+        <Section id="relations" title="Diagrama de Relaciones" icon={Database}>
+          <div className="bg-white p-6 rounded-lg">
+            <svg viewBox="0 0 800 400" className="w-full">
+              {/* Sistema Global */}
+              <rect x="20" y="20" width="760" height="360" fill="#f3f4f6" stroke="#9ca3af" strokeWidth="2" rx="10"/>
+              <text x="400" y="50" textAnchor="middle" className="text-lg font-bold fill-gray-800">Sistema Mini Git</text>
+              
+              {/* Repositorio */}
+              <rect x="320" y="80" width="160" height="80" fill="#c084fc" stroke="#9333ea" strokeWidth="2" rx="5"/>
+              <text x="400" y="110" textAnchor="middle" className="fill-white font-bold">Repositorio</text>
+              <text x="400" y="130" textAnchor="middle" className="fill-white text-xs">nombre: string</text>
+              <text x="400" y="145" textAnchor="middle" className="fill-white text-xs">rama_actual: Rama</text>
+              
+              {/* Rama */}
+              <rect x="100" y="220" width="140" height="80" fill="#60a5fa" stroke="#2563eb" strokeWidth="2" rx="5"/>
+              <text x="170" y="245" textAnchor="middle" className="fill-white font-bold">Rama</text>
+              <text x="170" y="265" textAnchor="middle" className="fill-white text-xs">nombre: string</text>
+              <text x="170" y="280" textAnchor="middle" className="fill-white text-xs">head: Commit</text>
+              
+              {/* Commit */}
+              <rect x="560" y="220" width="140" height="100" fill="#34d399" stroke="#059669" strokeWidth="2" rx="5"/>
+              <text x="630" y="245" textAnchor="middle" className="fill-white font-bold">Commit</text>
+              <text x="630" y="265" textAnchor="middle" className="fill-white text-xs">hash: string</text>
+              <text x="630" y="280" textAnchor="middle" className="fill-white text-xs">mensaje: string</text>
+              <text x="630" y="295" textAnchor="middle" className="fill-white text-xs">autor: string</text>
+              <text x="630" y="310" textAnchor="middle" className="fill-white text-xs">padre: Commit</text>
+              
+              {/* Relaciones */}
+              <line x1="400" y1="160" x2="170" y2="220" stroke="#6b7280" strokeWidth="2" markerEnd="url(#arrowhead)"/>
+              <text x="280" y="185" className="fill-gray-700 text-xs">1..*</text>
+              
+              <line x1="240" y1="260" x2="560" y2="260" stroke="#6b7280" strokeWidth="2" markerEnd="url(#arrowhead)"/>
+              <text x="390" y="250" className="fill-gray-700 text-xs">head →</text>
+              
+              <line x1="630" y1="320" x2="630" y2="340" stroke="#6b7280" strokeWidth="2"/>
+              <line x1="630" y1="340" x2="680" y2="340" stroke="#6b7280" strokeWidth="2"/>
+              <line x1="680" y1="340" x2="680" y2="270" stroke="#6b7280" strokeWidth="2" markerEnd="url(#arrowhead)"/>
+              <text x="650" y="355" className="fill-gray-700 text-xs">padre</text>
+              
+              <defs>
+                <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                  <polygon points="0 0, 10 3, 0 6" fill="#6b7280" />
+                </marker>
+              </defs>
+            </svg>
+          </div>
+        </Section>
+
+      </div>
+    </div>
+  );
+};
+
+export default MiniGitSchema;
